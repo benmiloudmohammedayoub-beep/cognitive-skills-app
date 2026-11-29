@@ -1,1 +1,44 @@
-# cognitive-skills-app
+# Cognitive Skills App
+
+A web app that lets teachers run a 5-minute cognitive skills test in class.
+Questions are generated automatically, so teachers do not need to prepare anything.
+
+## The problem
+
+Students at a local high school are losing basic cognitive skills: observation speed,
+pattern analysis, memory, reaction speed, and focus. Teachers are busy and have
+no time to build tests or track progress.
+
+## The solution
+
+- Auto-generated questions for 5 skills
+- Teacher and student accounts
+- Results with mistakes and ranking
+- Progress tracking over time
+
+## Tech stack
+
+Python, FastAPI, SQLAlchemy, SQLite/PostgreSQL, HTML/CSS/JavaScript
+
+## Project status
+
+| Phase | Description | Status |
+|---|---|---|
+| 0 | Project setup | Done |
+| 1 | Question generators | Planned |
+| 2 | Session engine | Planned |
+| 3 | Backend and database | Planned |
+| 4 | Student interface | Planned |
+| 5 | Teacher interface | Planned |
+| 6 | Privacy and quality | Planned |
+| 7 | Deployment and testing | Planned |
+| 8 | AI adaptation | Planned |
+| 9 | Release v1.0.0 | Planned |
+
+## Getting started
+
+Instructions will be added as the project grows.
+
+## License
+
+MIT
