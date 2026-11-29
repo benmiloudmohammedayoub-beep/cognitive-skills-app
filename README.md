@@ -1,5 +1,7 @@
 # Cognitive Skills App
 
+![Tests](https://github.com/benmiloudmohammedayoub-beep/cognitive-skills-app/actions/workflows/tests.yml/badge.svg)
+
 A web app that lets teachers run a 5-minute cognitive skills test in class.
 Questions are generated automatically, so teachers do not need to prepare anything.
 
@@ -25,7 +27,7 @@ Python, FastAPI, SQLAlchemy, SQLite/PostgreSQL, HTML/CSS/JavaScript
 | Phase | Description | Status |
 |---|---|---|
 | 0 | Project setup | Done |
-| 1 | Question generators | Planned |
+| 1 | Question generators | Done |
 | 2 | Session engine | Planned |
 | 3 | Backend and database | Planned |
 | 4 | Student interface | Planned |
