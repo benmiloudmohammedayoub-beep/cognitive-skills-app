@@ -2,10 +2,12 @@
 
 ## Session structure
 
-A session has 15 questions: 3 rounds, and each round contains one question of
-every skill in random order. Difficulty rises by one level each round
-(levels 1, 2, 3 with the default `base_difficulty=2`). The same seed always
-builds the same session, so the server can rebuild the questions when grading.
+A session has 15 questions: 3 rounds of 5 questions. Each round uses 5 different
+skills out of the 8 available, and skills used least so far are preferred. So in
+every session, 7 skills appear twice and 1 skill appears once. Difficulty rises
+by one level each round (levels 1, 2, 3 with the default `base_difficulty=2`).
+The same seed always builds the same session, so the server can rebuild the
+questions when grading.
 
 ## Points per question (0 to 100)
 

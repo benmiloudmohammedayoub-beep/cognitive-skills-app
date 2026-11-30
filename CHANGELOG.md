@@ -1,4 +1,13 @@
 # Changelog
+## [0.5.0] - 2026-11-30
+### Added
+- Compound shapes (`generator/shapes.py`)
+- New skills: shape_odd, shape_memory, shape_pattern
+- Session builder picks 5 of 8 skills per round, keeping 15 questions
+### Changed
+- `build_session` takes `rounds`, `per_round` and `skills`
+- `play.py` only uses the five terminal-friendly skills
+
 ## [0.4.0] - 2026-11-30
 ### Added
 - Per-skill adaptive levels (`engine/levels.py`)

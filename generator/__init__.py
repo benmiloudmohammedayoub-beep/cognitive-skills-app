@@ -1,5 +1,14 @@
-"""Question generators for the five cognitive skills."""
-from . import memory, pattern, observation, stroop, reaction
+"""Question generators for the cognitive skills."""
+from . import (
+    memory,
+    pattern,
+    observation,
+    stroop,
+    reaction,
+    shape_odd,
+    shape_memory,
+    shape_pattern,
+)
 from .base import Question
 
 GENERATORS = {
@@ -8,6 +17,9 @@ GENERATORS = {
     "observation": observation,
     "stroop": stroop,
     "reaction": reaction,
+    "shape_odd": shape_odd,
+    "shape_memory": shape_memory,
+    "shape_pattern": shape_pattern,
 }
 
 

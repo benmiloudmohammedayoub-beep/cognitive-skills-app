@@ -87,7 +87,7 @@ ASKERS = {
 
 def main() -> None:
     seed = random.randint(0, 10**9)
-    session = build_session(seed)
+    session = build_session(seed, skills=list(ASKERS))
     submissions = []
 
     clear()

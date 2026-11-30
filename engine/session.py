@@ -8,7 +8,8 @@ from generator.base import (
     MAX_DIFFICULTY,
 )
 
-QUESTIONS_PER_SKILL = 3
+ROUNDS = 3
+QUESTIONS_PER_ROUND = 5
 
 
 def _clamp(level: int) -> int:
@@ -18,19 +19,23 @@ def _clamp(level: int) -> int:
 def build_session(
     seed: int,
     base_difficulty: int = 2,
-    per_skill: int = QUESTIONS_PER_SKILL,
+    rounds: int = ROUNDS,
     levels: dict[str, int] | None = None,
+    per_round: int = QUESTIONS_PER_ROUND,
+    skills: list[str] | None = None,
 ) -> list[Question]:
-    """Build a full test session.
+    """Build a full test session of `rounds` * `per_round` questions.
 
-    The session has `per_skill` rounds. Each round contains one question
-    of every skill, in random order. Within a skill, difficulty rises by
-    one level each round, starting one level below that skill's level.
+    Each round picks `per_round` different skills. Skills used least so far
+    are preferred, so over the session every skill appears about the same
+    number of times. Difficulty rises by one level each round, starting one
+    level below the skill's level.
 
-    `levels` maps a skill name to the student's level (1..5) for that skill.
-    Skills missing from `levels` use `base_difficulty`.
+    `levels` maps a skill to the student's level (1..5). Skills missing from
+    `levels` use `base_difficulty`. `skills` limits which skills may be used
+    (default: all of them).
 
-    The same seed and levels always produce the same session.
+    The same seed, levels and skills always produce the same session.
     """
     check_difficulty(base_difficulty)
     levels = levels or {}
@@ -39,15 +44,26 @@ def build_session(
             raise ValueError(f"unknown skill: {skill}")
         check_difficulty(level)
 
+    pool = list(skills) if skills is not None else list(GENERATORS)
+    for skill in pool:
+        if skill not in GENERATORS:
+            raise ValueError(f"unknown skill: {skill}")
+    if per_round > len(pool):
+        raise ValueError("per_round cannot be larger than the number of skills")
+
     rng = make_rng(seed)
-    skills = list(GENERATORS)
+    usage = {skill: 0 for skill in pool}
     questions: list[Question] = []
 
-    for round_index in range(per_skill):
-        round_skills = skills[:]
+    for round_index in range(rounds):
+        order = pool[:]
+        rng.shuffle(order)
+        order.sort(key=lambda s: usage[s])      # stable: ties stay shuffled
+        round_skills = order[:per_round]
         rng.shuffle(round_skills)
 
         for skill in round_skills:
+            usage[skill] += 1
             skill_level = levels.get(skill, base_difficulty)
             difficulty = _clamp(skill_level - 1 + round_index)
             question_seed = rng.randrange(10**9)
