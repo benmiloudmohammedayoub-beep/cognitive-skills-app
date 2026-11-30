@@ -28,7 +28,7 @@ Python, FastAPI, SQLAlchemy, SQLite/PostgreSQL, HTML/CSS/JavaScript
 |---|---|---|
 | 0 | Project setup | Done |
 | 1 | Question generators | Done |
-| 2 | Session engine | Planned |
+| 2 | Session engine | Done  |
 | 3 | Backend and database | Planned |
 | 4 | Student interface | Planned |
 | 5 | Teacher interface | Planned |

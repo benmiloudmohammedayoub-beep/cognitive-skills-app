@@ -1,4 +1,9 @@
 # Changelog
+## [0.3.0] - 2026-11-29
+### Added
+- Session builder: 15 balanced questions, rising difficulty per round
+- Scoring engine: points, speed bonus, per-skill scores, mistakes list
+- Terminal version (`play.py`) and `docs/scoring.md`
 
 ## [0.2.0] - 2026-11-29
 ### Added
