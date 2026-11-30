@@ -1,4 +1,10 @@
 # Changelog
+## [0.4.0] - 2026-11-30
+### Added
+- Per-skill adaptive levels (`engine/levels.py`)
+- `build_session` accepts a `levels` argument
+- Tests for level updates and level-aware sessions
+
 ## [0.3.0] - 2026-11-29
 ### Added
 - Session builder: 15 balanced questions, rising difficulty per round

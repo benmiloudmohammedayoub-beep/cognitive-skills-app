@@ -9,3 +9,8 @@ AI is reserved for a later phase (adapting difficulty from real data).
 
 ## 3. Server-side grading
 The server stores correct answers and grades attempts, so students cannot change their scores.
+
+
+## 4. Simple rule for adaptive difficulty, not a model
+Per-skill levels rise or fall with fixed score thresholds. It is explainable to teachers
+and needs no training data. PyTorch is reserved for later, when real data exists.

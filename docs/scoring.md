@@ -32,3 +32,23 @@ builds the same session, so the server can rebuild the questions when grading.
 `python play.py` runs a full session in the terminal. Reaction results there are
 not meaningful because they measure Enter key presses, not screen taps. The
 reaction limits will be calibrated on phones in the student interface phase.
+
+## Adaptive levels (per skill)
+
+Each student has a level from 1 to 5 for every skill, starting at 2.
+`build_session(seed, levels={...})` generates each question at the level of its skill.
+Inside a session the difficulty still rises by one each round, starting one level
+below the student's level (level 4 gives 3, 4, 5).
+
+After a session, `update_levels` changes each skill's level using that skill's score:
+
+| Skill score | Change |
+|---|---|
+| 75 or more | level + 1 (max 5) |
+| below 40 | level - 1 (min 1) |
+| between | unchanged |
+
+- Skills are independent: a strong memory raises only the memory level.
+- `reaction` is frozen until it is calibrated on phones.
+- The rule is simple on purpose, so teachers can understand it. A machine-learning
+  model can replace it later, once real data exists.
