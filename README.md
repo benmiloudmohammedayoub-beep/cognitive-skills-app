@@ -13,6 +13,7 @@ no time to build tests or track progress.
 
 ## The solution
 
+- Difficulty adapts per student and per skill
 - Auto-generated questions for 5 skills
 - Teacher and student accounts
 - Results with mistakes and ranking
