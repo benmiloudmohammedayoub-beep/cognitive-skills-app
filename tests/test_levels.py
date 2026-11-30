@@ -60,10 +60,10 @@ def test_skills_are_independent():
 
 def test_session_uses_per_skill_levels():
     session = build_session(seed=1, levels={"memory": 4})
-    memory = [q for q in session if q.skill == "memory"]
-    pattern = [q for q in session if q.skill == "pattern"]
-    assert [q.difficulty for q in memory] == [3, 4, 5]
-    assert [q.difficulty for q in pattern] == [1, 2, 3]   # default base 2
+    for i, q in enumerate(session):
+        round_index = i // 5
+        base = 3 if q.skill == "memory" else 1      # level - 1 (default level 2)
+        assert q.difficulty == min(5, base + round_index)
 
 
 def test_strong_memory_gets_longer_sequences():
@@ -71,9 +71,8 @@ def test_strong_memory_gets_longer_sequences():
     strong = build_session(seed=1, levels={"memory": 5})
     weak_len = [len(q.answer) for q in weak if q.skill == "memory"]
     strong_len = [len(q.answer) for q in strong if q.skill == "memory"]
-    assert min(strong_len) > max(weak_len) - 1
-    assert sum(strong_len) > sum(weak_len)
-
+    assert len(weak_len) == len(strong_len) >= 1
+    assert all(s > w for s, w in zip(strong_len, weak_len))
 
 def test_unknown_skill_rejected():
     with pytest.raises(ValueError):

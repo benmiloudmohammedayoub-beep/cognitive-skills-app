@@ -9,17 +9,18 @@ def test_session_has_15_questions():
     assert len(build_session(seed=1)) == 15
 
 
-def test_each_skill_appears_three_times():
-    session = build_session(seed=1)
-    for skill in SKILLS:
-        assert sum(q.skill == skill for q in session) == 3
+def test_skills_are_balanced():
+    for seed in range(20):
+        session = build_session(seed=seed)
+        counts = sorted(sum(q.skill == s for q in session) for s in SKILLS)
+        assert counts == [1] + [2] * 7
 
 
-def test_each_round_has_all_skills():
+def test_each_round_has_five_different_skills():
     session = build_session(seed=1)
     for start in range(0, 15, 5):
-        round_skills = {q.skill for q in session[start:start + 5]}
-        assert round_skills == SKILLS
+        round_skills = [q.skill for q in session[start:start + 5]]
+        assert len(set(round_skills)) == 5
 
 
 def test_difficulty_rises_each_round():
@@ -50,5 +51,23 @@ def test_invalid_base_difficulty_rejected():
         build_session(seed=1, base_difficulty=0)
 
 
-def test_custom_questions_per_skill():
-    assert len(build_session(seed=1, per_skill=5)) == 25
+def test_custom_number_of_rounds():
+    assert len(build_session(seed=1, rounds=5)) == 25
+
+
+def test_skills_can_be_restricted():
+    only = ["memory", "pattern", "stroop", "observation", "reaction"]
+    session = build_session(seed=1, skills=only)
+    assert len(session) == 15
+    for start in range(0, 15, 5):
+        assert {q.skill for q in session[start:start + 5]} == set(only)
+
+
+def test_too_many_per_round_rejected():
+    with pytest.raises(ValueError):
+        build_session(seed=1, per_round=9)
+
+
+def test_unknown_skill_in_pool_rejected():
+    with pytest.raises(ValueError):
+        build_session(seed=1, skills=["magic"])
